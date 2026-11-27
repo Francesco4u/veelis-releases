@@ -1,0 +1,8 @@
+{
+  "latest": 2,
+  "name": "1.2.0",
+  "minimum": 0,
+  "notes": ["Popup update otomatis", "Perbaikan Live Activity"],
+  "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
+  "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
+}
