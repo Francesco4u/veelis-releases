@@ -1,8 +1,8 @@
 {
-  "latest": 5,
-  "name": "1.5.0",
+  "latest": 6,
+  "name": "1.6.0",
   "minimum": 0,
-  "notes": ["Pembaruan versi 1.5.0"],
+  "notes": ["Pembaruan versi 1.6.0"],
   "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
   "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
 }
