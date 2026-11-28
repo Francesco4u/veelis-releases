@@ -1,8 +1,8 @@
 {
-  "latest": 3,
-  "name": "1.3.0",
+  "latest": 4,
+  "name": "1.4.0",
   "minimum": 0,
-  "notes": ["Perbaikan mini player & stabilitas Android", "Pembaruan versi 1.3.0"],
+  "notes": ["Pembaruan versi 1.4.0"],
   "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
   "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
 }
