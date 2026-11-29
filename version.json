@@ -1,10 +1,9 @@
 {
-  "latest": 11,
-  "name": "1.9.2",
+  "latest": 12,
+  "name": "1.9.3",
   "minimum": 0,
   "notes": [
-    "Perbaikan Spotify WebView login di Android",
-    "Pembaruan & penyempurnaan tampilan v1.9.2"
+    "Foto profil (avatar) Discord otomatis tampil di aplikasi VEELIS"
   ],
   "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
   "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
