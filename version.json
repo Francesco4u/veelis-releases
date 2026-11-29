@@ -1,9 +1,10 @@
 {
-  "latest": 12,
-  "name": "1.9.3",
+  "latest": 13,
+  "name": "1.9.4",
   "minimum": 0,
   "notes": [
-    "Foto profil (avatar) Discord otomatis tampil di aplikasi VEELIS"
+    "Tampilan lirik Sinema (Film/Reel) baru dengan animasi cover dan bokeh",
+    "Penyempurnaan animasi transisi pemutar dan kontrol efek poster"
   ],
   "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
   "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
