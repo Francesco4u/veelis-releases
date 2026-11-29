@@ -1,10 +1,10 @@
 {
-  "latest": 15,
-  "name": "1.9.6",
+  "latest": 16,
+  "name": "1.9.7",
   "minimum": 0,
   "notes": [
-    "Optimasi kompresi APK: ukuran dipangkas dari 40 MB menjadi 19.8 MB tanpa mengurangi fitur atau animasi",
-    "Music Taste Portrait & Recap Collage: potong foto otomatis dan buat kolase recap"
+    "Pembaruan tampilan Music Taste Portrait & Recap",
+    "Optimasi stabilitas dan navigasi aplikasi"
   ],
   "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
   "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
