@@ -1,11 +1,11 @@
 {
-  "latest": 9,
-  "name": "1.9.0",
+  "latest": 10,
+  "name": "1.9.1",
   "minimum": 0,
   "notes": [
-    "Spotify Connect WebView & Pathfinder (tanpa login ribet)",
-    "Smart Precision Lyrics: Word-by-word, Romaji, Terjemahan, Auto MV Sync & Offset",
-    "Kinetic Poster Mode & Dynamic Island Android lebih halus"
+    "Discord otomatis pakai Display Name untuk profil VEELIS",
+    "Auto-join server Discord resmi VEELIS saat terhubung",
+    "Perbaikan judul ganda di Discord Listening Activity & ukuran APK 21 MB"
   ],
   "android": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" },
   "ios": { "url": "https://github.com/Francesco4u/veelis-releases/releases/latest" }
