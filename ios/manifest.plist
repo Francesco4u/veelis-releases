@@ -17,7 +17,7 @@
             <key>metadata</key>
             <dict>
                 <key>bundle-identifier</key>
-                <string>com.veelis.app</string>
+                <string>com.apps.epid</string>
                 <key>bundle-version</key>
                 <string>1.9.6</string>
                 <key>kind</key>
