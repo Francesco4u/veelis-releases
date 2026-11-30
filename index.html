@@ -2,268 +2,630 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VEELIS — Unduh Aplikasi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>VEELIS — Unduh Pemutar Musik Modern</title>
+  <meta name="description" content="VEELIS: Pemutar musik dengan lirik kinetik, Music Taste Portrait, serta integrasi Discord & Spotify.">
+  <link rel="icon" type="image/png" href="assets/veelis_logo.png">
   <style>
     :root {
-      --bg: #0a0a0b;
-      --surface: #121215;
-      --surface-hover: #18181c;
-      --border: #232329;
-      --text: #f4f4f5;
-      --muted: #8e8e96;
+      --bg: #08090c;
+      --card-bg: rgba(16, 17, 23, 0.78);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
       --accent: #e11d48;
+      --accent-glow: rgba(225, 29, 72, 0.28);
       --accent-hover: #be123c;
+      --surface-subtle: rgba(255, 255, 255, 0.04);
+      --surface-subtle-hover: rgba(255, 255, 255, 0.08);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.2);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 50% -20%, var(--accent-glow) 0%, transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      justify-content: flex-start;
+      padding: 36px 16px 48px;
       -webkit-font-smoothing: antialiased;
     }
+
     .container {
       width: 100%;
       max-width: 440px;
     }
-    .header {
-      margin-bottom: 24px;
-    }
-    .brand-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .version {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface);
-    }
-    .tagline {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .notice {
+
+    /* IN-APP BROWSER ALERT */
+    .inapp-banner {
       display: none;
-      background: #1f1215;
-      border: 1px solid #4c1d24;
-      color: #fda4af;
+      background: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
       font-size: 13px;
       line-height: 1.45;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      color: #fecdd3;
+      backdrop-filter: blur(12px);
+      animation: fadeIn 0.3s ease;
     }
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+    .inapp-banner strong { color: #fff; }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .logo-wrapper {
+      position: relative;
+      display: inline-block;
       margin-bottom: 14px;
     }
-    .panel-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+    .logo-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.4), 0 0 0 1px var(--card-border);
+      display: block;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .panel h2 {
-      font-size: 16px;
-      font-weight: 600;
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #e2e8f0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--card-border);
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+    .dot-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       margin-bottom: 6px;
+      background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .panel p {
-      font-size: 13px;
-      color: var(--muted);
+    .tagline {
+      font-size: 13.5px;
+      color: var(--text-muted);
       line-height: 1.5;
-      margin-bottom: 16px;
+      max-width: 380px;
+      margin: 0 auto;
     }
+
+    /* SEGMENTED SWITCHER */
+    .segment-bar {
+      display: flex;
+      background: rgba(16, 18, 26, 0.9);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+    .segment-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .segment-btn:hover {
+      color: var(--text);
+    }
+    .segment-btn.active {
+      background: var(--surface-subtle-hover);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px var(--card-border-hover);
+    }
+    .segment-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* MAIN CARD */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    }
+
+    /* ANDROID PANEL */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .meta-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .meta-size {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      background: var(--surface-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* BUTTONS */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 9px;
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 13px 18px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
       border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
     .btn-primary {
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 4px 20px var(--accent-glow);
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 24px rgba(225, 29, 72, 0.4);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
     .btn-secondary {
-      background: #1c1c21;
+      background: var(--surface-subtle);
+      border-color: var(--card-border);
       color: var(--text);
-      border-color: var(--border);
     }
-    .btn-secondary:hover { background: #24242b; }
-    .step {
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
+    .btn-secondary:hover {
+      background: var(--surface-subtle-hover);
+      border-color: var(--card-border-hover);
+      color: #fff;
     }
-    .step:first-of-type { border-top: none; padding-top: 0; }
-    .step:last-of-type { padding-bottom: 0; }
-    .step-head {
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .auto-indicator {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      margin-top: 12px;
     }
-    .step-num {
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* IOS STEPPER */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      position: relative;
+    }
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 30px;
+      bottom: -16px;
+      width: 1px;
+      background: var(--card-border);
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 1px 6px;
-      border-radius: 4px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .step-body {
+      flex: 1;
+    }
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
     }
     .step-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
+      color: var(--text);
+    }
+    .step-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(225, 29, 72, 0.12);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.25);
     }
     .step-desc {
-      font-size: 12.5px;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--text-muted);
       line-height: 1.45;
       margin-bottom: 10px;
     }
-    .alt-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+    .step-desc strong {
+      color: #e2e8f0;
+      font-weight: 600;
     }
-    .alt-link {
-      font-size: 12px;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--bg);
+    .step-desc em {
+      font-style: normal;
+      color: #fb7185;
     }
-    .alt-link:hover { color: var(--text); border-color: #3f3f46; }
-    .switcher {
-      text-align: center;
-      margin-top: 12px;
+
+    /* SIDELOADING LINKS */
+    .sideload-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
     }
-    .switcher button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 12.5px;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .switcher button:hover { color: var(--text); }
-    .hidden { display: none; }
-    .status-note {
+    .sideload-label {
       font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .sideload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sideload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
       font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sideload-btn:hover {
+      background: var(--surface-subtle-hover);
+      color: #fff;
+      border-color: var(--card-border-hover);
+    }
+
+    /* DESKTOP QR CARD */
+    .desktop-qr-card {
+      display: none;
       text-align: center;
+      padding: 18px 12px;
+      background: rgba(14, 16, 22, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-top: 16px;
+    }
+    .qr-img {
+      width: 140px;
+      height: 140px;
+      background: #121215;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .qr-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .feature-item {
+      background: rgba(16, 17, 23, 0.5);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .feature-icon {
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 14px 36px; }
+      .card { padding: 18px 16px; }
+      .features-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
   <div class="container">
-    <div class="header">
-      <div class="brand-row">
-        <h1>VEELIS</h1>
-        <span class="version">v1.9.7</span>
+    <!-- IN-APP BROWSER NOTICE -->
+    <div id="inapp-notice" class="inapp-banner">
+      Peramban in-app membatasi instalasi langsung. Ketuk menu di pojok lalu pilih <strong>Open in Safari</strong> (Buka di Safari) atau Chrome.
+    </div>
+
+    <!-- BRAND HEADER -->
+    <header class="header">
+      <div class="logo-wrapper">
+        <img class="logo-img" src="assets/veelis_logo.png" alt="VEELIS Icon">
       </div>
-      <p class="tagline">Pemutar musik dengan lirik kinetik, Music Taste Portrait, serta integrasi Discord &amp; Spotify.</p>
+      <div class="badge-row">
+        <span class="pill-badge"><span class="dot-pulse"></span> v1.9.7 Official</span>
+        <span class="pill-badge">~18 MB</span>
+      </div>
+      <h1>VEELIS</h1>
+      <p class="tagline">Pemutar musik modern dengan lirik kinetik, Music Taste Portrait, serta integrasi Discord &amp; Spotify.</p>
+    </header>
+
+    <!-- PLATFORM SEGMENT SWITCHER -->
+    <div class="segment-bar">
+      <button id="tab-android" class="segment-btn active" type="button">
+        <svg viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-1.0001s.4482-.9999.9993-.9999c.552 0 .9997.4484.9997.9999s-.4477 1.0001-.9997 1.0001m-11.046 0c-.5511 0-.9993-.4486-.9993-1.0001s.4482-.9999.9993-.9999c.552 0 .9997.4484.9997.9999s-.4477 1.0001-.9997 1.0001m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.1 12 8.1s-3.5902.3116-5.1368.8497L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.72h24c-.3432-4.0611-2.6889-7.5333-6.1185-9.3986"/></svg>
+        Android
+      </button>
+      <button id="tab-ios" class="segment-btn" type="button">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.54c.67-.82 1.13-1.96.99-3.11-1 .04-2.17.67-2.86 1.48-.6.7-1.13 1.83-.99 2.94 1.11.09 2.22-.55 2.86-1.31z"/></svg>
+        iOS (iPhone)
+      </button>
     </div>
 
-    <div id="inapp-notice" class="notice">
-      Browser in-app ini membatasi instalasi langsung. Ketuk menu di pojok lalu pilih <strong>Open in Safari</strong> (Buka di Safari).
-    </div>
-
-    <!-- ANDROID PANEL -->
-    <div id="panel-android" class="panel hidden">
-      <div class="panel-label">Android · APK</div>
-      <h2>Unduh untuk Android</h2>
-      <p>Paket rilis resmi (v1.9.7). Setelah unduhan selesai, buka file untuk memasang.</p>
-      <a id="btn-android" class="btn btn-primary" href="https://github.com/Francesco4u/veelis-releases/releases/latest/download/VEELIS-1.9.7.apk">
-        Unduh VEELIS-1.9.7.apk
-      </a>
-      <div id="android-auto-status" class="status-note hidden">Memulai unduhan otomatis...</div>
-    </div>
-
-    <!-- IOS PANEL -->
-    <div id="panel-ios" class="panel hidden">
-      <div class="panel-label">iOS · Safari OTA</div>
-
-      <div class="step">
-        <div class="step-head">
-          <span class="step-num">01</span>
-          <span class="step-title">Pasang Profil DNS Anti-Revoke</span>
+    <!-- MAIN ACTION CARD -->
+    <main class="card">
+      
+      <!-- ANDROID CONTENT -->
+      <div id="content-android">
+        <div class="meta-row">
+          <span class="meta-title">Paket Rilis Resmi</span>
+          <span class="meta-size">v1.9.7 · 19.8 MB</span>
         </div>
-        <p class="step-desc">Pilih <strong>Allow</strong> saat pop-up Safari muncul. Buka <strong>Settings &rarr; Profile Downloaded</strong> (paling atas), lalu pilih <strong>Install</strong>.</p>
-        <a class="btn btn-secondary" href="https://sideloading.net/dns/nexrevokedns.mobileconfig">
-          Download DNS Profile
+        <p class="card-desc">Format APK arm64 &amp; armv7 terkompresi penuh. Kompatibel dengan Android 7.0 (Nougat) ke atas.</p>
+        
+        <a id="btn-download-apk" class="btn btn-primary" href="https://github.com/Francesco4u/veelis-releases/releases/latest/download/VEELIS-1.9.7.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Unduh VEELIS-1.9.7.apk
         </a>
-      </div>
 
-      <div class="step">
-        <div class="step-head">
-          <span class="step-num">02</span>
-          <span class="step-title">Install Aplikasi VEELIS</span>
+        <div id="android-auto-msg" class="auto-indicator hidden">
+          <span class="spinner"></span>
+          <span>Memulai unduhan otomatis...</span>
         </div>
-        <p class="step-desc">Ketuk tombol di bawah, pilih <strong>Open</strong> lalu konfirmasi <strong>Install</strong>. Aplikasi akan mengunduh langsung di Home Screen.</p>
-        <a class="btn btn-primary" href="itms-services://?action=download-manifest&url=https://francesco4u.github.io/veelis-releases/ios/manifest.plist">
-          Install VEELIS (OTA)
-        </a>
       </div>
 
-      <div class="step">
-        <div class="step-head">
-          <span class="step-num">03</span>
-          <span class="step-title">Trust Enterprise Developer</span>
+      <!-- IOS CONTENT -->
+      <div id="content-ios" class="hidden">
+        <div class="meta-row">
+          <span class="meta-title">Instalasi Safari OTA</span>
+          <span class="meta-size">Enterprise In-House</span>
         </div>
-        <p class="step-desc">Buka <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> &rarr; di bawah *Enterprise App*, pilih <strong>Ecolab Inc</strong> &rarr; ketuk <strong>Trust</strong> <em>(khusus iOS 18: pilih 'Allow &amp; Restart')</em>.</p>
+
+        <div class="step-list">
+          <!-- Step 1 -->
+          <div class="step-item">
+            <div class="step-badge">01</div>
+            <div class="step-body">
+              <div class="step-title-row">
+                <span class="step-title">Pasang Profil DNS Anti-Revoke</span>
+                <span class="step-tag">Wajib</span>
+              </div>
+              <p class="step-desc">Mencegah verifikasi diblokir Apple. Tap tombol &rarr; pilih <strong>Allow</strong> &rarr; buka <strong>Settings &rarr; Profile Downloaded &rarr; Install</strong>.</p>
+              <a class="btn btn-secondary btn-sm" href="https://sideloading.net/dns/nexrevokedns.mobileconfig">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Download DNS Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-item">
+            <div class="step-badge">02</div>
+            <div class="step-body">
+              <div class="step-title-row">
+                <span class="step-title">Install Aplikasi VEELIS</span>
+                <span class="step-tag">1-Tap</span>
+              </div>
+              <p class="step-desc">Tap tombol di bawah &rarr; pilih <strong>Open</strong> &rarr; konfirmasi <strong>Install</strong>. Ikon akan terpasang di Home Screen.</p>
+              <a class="btn btn-primary btn-sm" href="itms-services://?action=download-manifest&url=https://francesco4u.github.io/veelis-releases/ios/manifest.plist">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Install VEELIS (OTA)
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-item">
+            <div class="step-badge">03</div>
+            <div class="step-body">
+              <div class="step-title-row">
+                <span class="step-title">Trust Enterprise Developer</span>
+              </div>
+              <p class="step-desc">Buka <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> &rarr; pilih <strong>Ecolab Inc</strong> &rarr; tap <strong>Trust</strong> <em>(khusus iOS 18: pilih 'Allow &amp; Restart')</em>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sideloading Bar -->
+        <div class="sideload-section">
+          <div class="sideload-label">Pilihan Sideload Mandiri</div>
+          <div class="sideload-grid">
+            <a class="sideload-btn" href="sidestore://source?url=https://francesco4u.github.io/veelis-releases/ios/source.json">SideStore</a>
+            <a class="sideload-btn" href="altstore://source?url=https://francesco4u.github.io/veelis-releases/ios/source.json">AltStore</a>
+            <a class="sideload-btn" href="https://github.com/Francesco4u/veelis-releases/releases/latest/download/VEELIS-Unsigned.ipa">Unduh .ipa</a>
+          </div>
+        </div>
       </div>
 
-      <div class="alt-links">
-        <a class="alt-link" href="sidestore://source?url=https://francesco4u.github.io/veelis-releases/ios/source.json">SideStore</a>
-        <a class="alt-link" href="altstore://source?url=https://francesco4u.github.io/veelis-releases/ios/source.json">AltStore</a>
-        <a class="alt-link" href="https://github.com/Francesco4u/veelis-releases/releases/latest/download/VEELIS-Unsigned.ipa">Unduh .ipa</a>
+      <!-- DESKTOP HELPER / QR -->
+      <div id="desktop-helper" class="desktop-qr-card">
+        <img class="qr-img" src="assets/qr.svg" alt="Scan QR Code">
+        <p class="qr-desc">Buka di ponsel: Arahkan kamera iPhone atau Android ke kode QR di atas untuk memasang langsung.</p>
+      </div>
+
+    </main>
+
+    <!-- CORE FEATURE PILLS -->
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">✨</span>
+        <span>Lirik Kinetik &amp; Sinema</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎨</span>
+        <span>Music Taste Portrait</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎧</span>
+        <span>Spotify &amp; Discord RPC</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🪶</span>
+        <span>18 MB Super Ramping</span>
       </div>
     </div>
 
-    <div class="switcher">
-      <button id="toggle-os" type="button"></button>
-    </div>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>VEELIS Open Source Project &middot; <a href="https://github.com/Francesco4u/VEELIS" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://github.com/Francesco4u/veelis-releases/releases" target="_blank" rel="noopener">Releases</a></p>
+    </footer>
   </div>
 
   <script>
@@ -273,50 +635,52 @@
       var isAndroid = /Android/i.test(ua);
       var isInApp = /(FBAN|FBAV|Instagram|Line|MicroMessenger|TikTok|BytedanceWebview|WhatsApp|Telegram)/i.test(ua);
 
-      var pAndroid = document.getElementById("panel-android");
-      var pIOS = document.getElementById("panel-ios");
-      var toggle = document.getElementById("toggle-os");
-      var notice = document.getElementById("inapp-notice");
-      var autoStatus = document.getElementById("android-auto-status");
-      var apkUrl = document.getElementById("btn-android").getAttribute("href");
+      var tabAndroid = document.getElementById("tab-android");
+      var tabIOS = document.getElementById("tab-ios");
+      var contentAndroid = document.getElementById("content-android");
+      var contentIOS = document.getElementById("content-ios");
+      var desktopHelper = document.getElementById("desktop-helper");
+      var inappNotice = document.getElementById("inapp-notice");
+      var autoMsg = document.getElementById("android-auto-msg");
+      var apkBtn = document.getElementById("btn-download-apk");
 
-      var showingAll = false;
-
-      function render(mode) {
-        if (mode === "android") {
-          pAndroid.classList.remove("hidden");
-          pIOS.classList.add("hidden");
-          toggle.textContent = "Gunakan iPhone? Tampilkan versi iOS";
-        } else if (mode === "ios") {
-          pIOS.classList.remove("hidden");
-          pAndroid.classList.add("hidden");
-          toggle.textContent = "Gunakan Android? Tampilkan versi Android";
-          if (isInApp) notice.style.display = "block";
+      function setPlatform(platform) {
+        if (platform === "android") {
+          tabAndroid.classList.add("active");
+          tabIOS.classList.remove("active");
+          contentAndroid.classList.remove("hidden");
+          contentIOS.classList.add("hidden");
         } else {
-          pAndroid.classList.remove("hidden");
-          pIOS.classList.remove("hidden");
-          toggle.parentElement.classList.add("hidden");
+          tabIOS.classList.add("active");
+          tabAndroid.classList.remove("active");
+          contentIOS.classList.remove("hidden");
+          contentAndroid.classList.add("hidden");
         }
       }
 
+      tabAndroid.addEventListener("click", function () { setPlatform("android"); });
+      tabIOS.addEventListener("click", function () { setPlatform("ios"); });
+
+      // Initial Detection
       if (isIOS) {
-        render("ios");
-        toggle.onclick = function () {
-          showingAll = !showingAll;
-          render(showingAll ? "android" : "ios");
-        };
+        setPlatform("ios");
+        if (isInApp) {
+          inappNotice.style.display = "block";
+        }
       } else if (isAndroid) {
-        render("android");
-        toggle.onclick = function () {
-          showingAll = !showingAll;
-          render(showingAll ? "ios" : "android");
-        };
-        autoStatus.classList.remove("hidden");
+        setPlatform("android");
+        if (isInApp) {
+          inappNotice.style.display = "block";
+        }
+        // Auto trigger download for Android
+        autoMsg.classList.remove("hidden");
         setTimeout(function () {
-          window.location.href = apkUrl;
+          window.location.href = apkBtn.getAttribute("href");
         }, 1200);
       } else {
-        render("desktop");
+        // Desktop Browser
+        setPlatform("android");
+        desktopHelper.style.display = "block";
       }
     })();
   </script>
