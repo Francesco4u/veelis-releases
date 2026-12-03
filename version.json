@@ -1,11 +1,11 @@
 {
-  "latest": 20,
-  "name": "2.1.0",
+  "latest": 21,
+  "name": "2.1.1",
   "minimum": 0,
   "notes": [
-    "VEELIS Blend: gabungkan selera musik bareng teman dengan Taste Match & QR invite",
-    "Live Chords interaktif & audio preview chord langsung di player",
-    "Peningkatan tampilan Liquid Glass dan stabilitas aplikasi"
+    "Dukungan penuh 7 bahasa (EN, ID, MS, JA, KO, ES, PT) di seluruh layar",
+    "Ukuran font lirik lebih besar di player & lockscreen (Android & iOS)",
+    "Perbaikan tata letak VEELIS Blend (Taste Match & daftar artis)"
   ],
   "android": { "url": "https://vreehost.id/download" },
   "ios": { "url": "https://vreehost.id/download" }
