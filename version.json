@@ -1,11 +1,11 @@
 {
-  "latest": 21,
-  "name": "2.1.1",
+  "latest": 22,
+  "name": "2.1.2",
   "minimum": 0,
   "notes": [
-    "Dukungan penuh 7 bahasa (EN, ID, MS, JA, KO, ES, PT) di seluruh layar",
-    "Ukuran font lirik lebih besar di player & lockscreen (Android & iOS)",
-    "Perbaikan tata letak VEELIS Blend (Taste Match & daftar artis)"
+    "Cari lagu lewat lirik, pilihan wilayah musik, dan mode Hemat Daya",
+    "Halaman Tentang VEELIS, Wallpaper baru, dan Liquid Glass Sheet Bahasa & Crossfade",
+    "Dynamic Island lebih ramping dan terjemahan 7 bahasa makin rata di semua layar"
   ],
   "android": { "url": "https://vreehost.id/download" },
   "ios": { "url": "https://vreehost.id/download" }
