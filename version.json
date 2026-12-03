@@ -1,10 +1,11 @@
 {
-  "latest": 19,
-  "name": "2.0.0",
+  "latest": 20,
+  "name": "2.1.0",
   "minimum": 0,
   "notes": [
-    "Pembaruan tampilan Music Taste Portrait & Recap",
-    "Optimasi stabilitas dan navigasi aplikasi"
+    "VEELIS Blend: gabungkan selera musik bareng teman dengan Taste Match & QR invite",
+    "Live Chords interaktif & audio preview chord langsung di player",
+    "Peningkatan tampilan Liquid Glass dan stabilitas aplikasi"
   ],
   "android": { "url": "https://vreehost.id/download" },
   "ios": { "url": "https://vreehost.id/download" }
