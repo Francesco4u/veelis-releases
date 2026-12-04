@@ -1,11 +1,11 @@
 {
-  "latest": 22,
-  "name": "2.1.2",
+  "latest": 23,
+  "name": "2.1.3",
   "minimum": 0,
   "notes": [
-    "Cari lagu lewat lirik, pilihan wilayah musik, dan mode Hemat Daya",
-    "Halaman Tentang VEELIS, Wallpaper baru, dan Liquid Glass Sheet Bahasa & Crossfade",
-    "Dynamic Island lebih ramping dan terjemahan 7 bahasa makin rata di semua layar"
+    "4 gaya tampilan Home baru: Klasik, Bento (responsif landscape), Editorial serif, dan Lirik langsung",
+    "Perbaikan scroll native di layout Home dan stabilitas perpindahan tema",
+    "Perbaikan crash halaman Account di layar sempit dan font besar"
   ],
   "android": { "url": "https://vreehost.id/download" },
   "ios": { "url": "https://vreehost.id/download" }
